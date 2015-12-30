@@ -40,11 +40,11 @@ After running "vagrant up" and "vagrant ssh", copy and paste the following comma
 	bundle exec rake db:setup
 	./update_js.sh
 
-Then to start the server again, run
-`cd /home/vagrant/BYUOpenAssessments`
+### Then to start the server again, run
+`cd /home/vagrant/BYUOpenAssessments` and 
 `bundle exec rails s`
 
-Test it!
+## Test it!
 	• Map (in /etc/hosts for linux/unix) the default IP address, 192.168.33.102, to quizapp.site
 	• Then go to http://quizapp.site:8080/ in browser
 	• Click "Sign In" at top
@@ -56,10 +56,14 @@ Test it!
 	• For "Select QTI file to upload", choose the "Example Assessment.xml" from the folder with the Vagrantfile
 	• Knock on wood. The assessment loads.
 
-Example LTI launch:
+## Example LTI launch:
 	• Go to http://ltiapps.net/test/tc.php
 	• Change the fields in "Registration settings" to match:
 		○ Launch URL: http://quizapp.site:8080/assessments/lti?custom_assessment_id=1
-			§ Change the parameter to match the ID of the uploaded assessment you want to launch
+			○ Change the parameter to match the ID of the uploaded assessment you want to launch
 		○ Consumer key: byuopenassessments
 		○ Shared secret: d9d728a27969baea23d57811f83efa9d6a7dbc98bff1b4c0ba8ae6de35a95c5fdce88c69361526a1e0841842d632f27e430457e8b1592b39fa1b5db8039c1f9b
+
+## Development
+- Application files (this repository) are at /home/vagrant/BYUOpenAssessments
+- After making changes to the JavaScript, run `/home/vagrant/BYUOpenAssessments/update_js.sh`, which will recompile the JS with Webpack, push the updated JS through the rails assets pipeline, and start the rails server
