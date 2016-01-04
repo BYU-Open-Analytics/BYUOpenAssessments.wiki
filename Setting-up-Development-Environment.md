@@ -60,8 +60,8 @@ After running "vagrant up" and "vagrant ssh", copy and paste the following comma
 	• Change the fields in "Registration settings" to match:
 		○ Launch URL: http://quizapp.site:8080/assessments/lti?custom_assessment_id=1
 			○ Change the parameter to match the ID of the uploaded assessment you want to launch
-		○ Consumer key: byuopenassessments
-		○ Shared secret: d9d728a27969baea23d57811f83efa9d6a7dbc98bff1b4c0ba8ae6de35a95c5fdce88c69361526a1e0841842d632f27e430457e8b1592b39fa1b5db8039c1f9b
+		○ Consumer key: {from config file}
+		○ Shared secret: {from config file}
 
 ## Development
 - Application files (this repository) are at /home/vagrant/BYUOpenAssessments
