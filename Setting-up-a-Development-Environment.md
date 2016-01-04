@@ -5,39 +5,8 @@
 - Run `vagrant up` to create the machine, and install some of the necessary software in it (after the first time, this will simply boot the virtual machine)
 - Run `vagrant ssh` to SSH into the virtual machine
 
-After running "vagrant up" and "vagrant ssh", copy and paste the following commands (while SSH'd in to the virtual machine).
-(I was having issues trying to automate these with a Vagrant shell provisioning script, which would be better than this)
-
-	gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
-	\curl -sSL https://get.rvm.io | bash -s stable --ruby
-	source /home/vagrant/.rvm/scripts/rvm
-	echo "gem: --no-ri --no-rdoc" > ~/.gemrc
-	sudo service postgresql initdb
-	sudo service postgresql start
-	sudo -u postgres createuser vagrant -s
-	git clone https://github.com/BYU-Open-Analytics/BYUOpenAssessments /home/vagrant/BYUOpenAssessments
-	cp /vagrant/dotenv /home/vagrant/BYUOpenAssessments/.env
-	cp /vagrant/secrets.yml /home/vagrant/BYUOpenAssessments/config/secrets.yml
-	cp /vagrant/database.yml /home/vagrant/BYUOpenAssessments/config/database.yml
-	cd BYUOpenAssessments/
-	rvm install ruby-2.2.2
-	gem install bundler
-	cd && mkdir .node_modules_global
-	npm config set prefix=$HOME/.node_modules_global
-	echo 'export PATH="$HOME/.node_modules_global/bin:$PATH"' >> ~/.bashrc
-	cd /home/vagrant/BYUOpenAssessments/client
-	npm install
-	npm install bluebird@^2.9.34
-	cd
-	cd BYUOpenAssessments/
-	source /home/vagrant/.rvm/scripts/rvm
-	gem install bundler
-	bundle install
-	npm install -g webpack
-	echo 'export PATH="$HOME/.node_modules_global/bin:$PATH"' >> ~/.bashrc
-	source ~/.bashrc
-	bundle exec rake db:setup
-	./update_js.sh
+After running "vagrant up" and "vagrant ssh", execute:
+	source /vagrant/2-setup.sh
 
 ### Then to start the server again, run
 `cd /home/vagrant/BYUOpenAssessments` and 
